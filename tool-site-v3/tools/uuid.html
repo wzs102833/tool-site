@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>UUID生成器 - 在线UUID v1/v4工具</title>
+<meta name="description" content="在线UUID生成器，支持v1/v4、批量生成、复制、开发者必备工具。">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{font-family:Arial;background:#f6f7fb;text-align:center;padding:20px}
+.box{background:#fff;padding:20px;border-radius:10px;max-width:700px;margin:auto}
+textarea,input,select{width:90%;padding:10px;margin:10px}
+button{padding:10px 15px;margin:5px;background:#1677ff;color:#fff;border:0;border-radius:6px}
+.ad{background:#fff3cd;padding:10px;margin:10px;border:1px dashed #f0ad4e}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>UUID生成器</h1>
+
+<div class="ad">广告位</div>
+
+<select id="type">
+<option value="v4">UUID v4</option>
+<option value="v1">UUID v1</option>
+</select>
+
+<input id="count" type="number" placeholder="生成数量(1-100)">
+
+<button onclick="gen()">生成</button>
+<button onclick="copy()">复制</button>
+
+<textarea id="out" rows="10"></textarea>
+
+<div class="ad">广告位</div>
+
+<h3>什么是UUID？</h3>
+<p>UUID用于数据库、系统唯一标识生成。</p>
+
+<h3>FAQ</h3>
+<p>是否免费？ → 免费</p>
+<p>是否可商用？ → 可以</p>
+
+</div>
+
+<script>
+function v4(){return crypto.randomUUID()}
+function v1(){return Date.now().toString(16)+"-"+Math.random().toString(16).slice(2,10)}
+
+function gen(){
+let c=document.getElementById("count").value||1;
+let t=document.getElementById("type").value;
+let r=[];
+for(let i=0;i<c;i++){
+r.push(t==="v4"?v4():v1());
+}
+document.getElementById("out").value=r.join("\n");
+}
+
+function copy(){
+let t=document.getElementById("out");
+t.select();
+document.execCommand("copy");
+}
+</script>
+
+</body>
+</html>

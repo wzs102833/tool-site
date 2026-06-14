@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>JSON格式化工具 - 在线美化JSON</title>
+<meta name="description" content="在线JSON格式化工具，支持JSON美化、压缩、校验。">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{font-family:Arial;background:#f6f7fb;text-align:center;padding:20px}
+textarea{width:90%;height:120px}
+button{padding:10px}
+pre{background:#fff;padding:10px;text-align:left}
+</style>
+</head>
+
+<body>
+
+<h1>JSON格式化</h1>
+
+<textarea id="in"></textarea>
+<br>
+<button onclick="fmt()">格式化</button>
+
+<pre id="out"></pre>
+
+<script>
+function fmt(){
+try{
+let obj=JSON.parse(document.getElementById("in").value);
+document.getElementById("out").innerText=JSON.stringify(obj,null,2);
+}catch(e){
+alert("错误JSON");
+}
+}
+</script>
+
+</body>
+</html>
